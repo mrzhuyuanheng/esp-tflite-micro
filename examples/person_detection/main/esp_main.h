@@ -13,7 +13,7 @@
 // limitations under the License.
 
 #include "sdkconfig.h"
-
+#define CLI_ONLY_INFERENCE 1
 // Use CLI_ONLY_INFERENCE mode when there is no camera path available:
 // - on ESP32-P4 without the P4 function EV board BSP (camera comes via
 //   esp_video there, selected by CONFIG_TFLITE_USE_BSP_P4_EV_FUNC)
