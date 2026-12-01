@@ -1,0 +1,7 @@
+('micro_speech/', 0)
+('micro_speech/.DS_Store', 6148)
+('__MACOSX/micro_speech/._.DS_Store', 120)
+('micro_speech/models/', 0)
+('micro_speech/models/model.cc', 116556)
+('micro_speech/models/model.pb', 71237)
+('micro_speech/models/model.tflite', 18288)

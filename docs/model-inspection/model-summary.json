@@ -1,0 +1,1291 @@
+[
+  {
+    "file": "audio_preprocessor_int8.tflite",
+    "bytes": 8772,
+    "schema_version": 3,
+    "inputs": [
+      {
+        "index": 0,
+        "name": "serving_default_audio_frame:0",
+        "shape": [
+          1,
+          480
+        ],
+        "dtype": "INT16",
+        "scale": [],
+        "zero_point": []
+      }
+    ],
+    "outputs": [
+      {
+        "index": 42,
+        "name": "PartitionedCall:0",
+        "shape": [
+          40
+        ],
+        "dtype": "INT8",
+        "scale": [],
+        "zero_point": []
+      }
+    ],
+    "operators": [
+      {
+        "index": 0,
+        "op": "CUSTOM:SignalWindow",
+        "inputs": [
+          0,
+          1
+        ],
+        "outputs": [
+          19
+        ],
+        "output_shapes": [
+          [
+            1,
+            480
+          ]
+        ]
+      },
+      {
+        "index": 1,
+        "op": "RESHAPE",
+        "inputs": [
+          19,
+          15
+        ],
+        "outputs": [
+          20
+        ],
+        "output_shapes": [
+          [
+            480
+          ]
+        ]
+      },
+      {
+        "index": 2,
+        "op": "CUSTOM:SignalFftAutoScale",
+        "inputs": [
+          20
+        ],
+        "outputs": [
+          21,
+          22
+        ],
+        "output_shapes": [
+          [
+            480
+          ],
+          []
+        ]
+      },
+      {
+        "index": 3,
+        "op": "CUSTOM:SignalRfft",
+        "inputs": [
+          21
+        ],
+        "outputs": [
+          23
+        ],
+        "output_shapes": [
+          [
+            514
+          ]
+        ]
+      },
+      {
+        "index": 4,
+        "op": "CUSTOM:SignalEnergy",
+        "inputs": [
+          23
+        ],
+        "outputs": [
+          24
+        ],
+        "output_shapes": [
+          [
+            257
+          ]
+        ]
+      },
+      {
+        "index": 5,
+        "op": "CAST",
+        "inputs": [
+          24
+        ],
+        "outputs": [
+          25
+        ],
+        "output_shapes": [
+          [
+            257
+          ]
+        ]
+      },
+      {
+        "index": 6,
+        "op": "STRIDED_SLICE",
+        "inputs": [
+          25,
+          7,
+          6,
+          5
+        ],
+        "outputs": [
+          26
+        ],
+        "output_shapes": [
+          [
+            236
+          ]
+        ]
+      },
+      {
+        "index": 7,
+        "op": "CONCATENATION",
+        "inputs": [
+          3,
+          26,
+          2
+        ],
+        "outputs": [
+          27
+        ],
+        "output_shapes": [
+          [
+            257
+          ]
+        ]
+      },
+      {
+        "index": 8,
+        "op": "CAST",
+        "inputs": [
+          27
+        ],
+        "outputs": [
+          28
+        ],
+        "output_shapes": [
+          [
+            257
+          ]
+        ]
+      },
+      {
+        "index": 9,
+        "op": "CUSTOM:SignalFilterBank",
+        "inputs": [
+          28,
+          13,
+          12,
+          11,
+          10,
+          9
+        ],
+        "outputs": [
+          29
+        ],
+        "output_shapes": [
+          [
+            40
+          ]
+        ]
+      },
+      {
+        "index": 10,
+        "op": "CUSTOM:SignalFilterBankSquareRoot",
+        "inputs": [
+          29,
+          22
+        ],
+        "outputs": [
+          30
+        ],
+        "output_shapes": [
+          [
+            40
+          ]
+        ]
+      },
+      {
+        "index": 11,
+        "op": "CUSTOM:SignalFilterBankSpectralSubtraction",
+        "inputs": [
+          30
+        ],
+        "outputs": [
+          31,
+          32
+        ],
+        "output_shapes": [
+          [
+            40
+          ],
+          [
+            40
+          ]
+        ]
+      },
+      {
+        "index": 12,
+        "op": "CUSTOM:SignalPCAN",
+        "inputs": [
+          31,
+          32,
+          8
+        ],
+        "outputs": [
+          33
+        ],
+        "output_shapes": [
+          [
+            40
+          ]
+        ]
+      },
+      {
+        "index": 13,
+        "op": "CUSTOM:SignalFilterBankLog",
+        "inputs": [
+          33
+        ],
+        "outputs": [
+          34
+        ],
+        "output_shapes": [
+          [
+            40
+          ]
+        ]
+      },
+      {
+        "index": 14,
+        "op": "CAST",
+        "inputs": [
+          34
+        ],
+        "outputs": [
+          35
+        ],
+        "output_shapes": [
+          [
+            40
+          ]
+        ]
+      },
+      {
+        "index": 15,
+        "op": "MUL",
+        "inputs": [
+          35,
+          17
+        ],
+        "outputs": [
+          36
+        ],
+        "output_shapes": [
+          [
+            40
+          ]
+        ]
+      },
+      {
+        "index": 16,
+        "op": "ADD",
+        "inputs": [
+          36,
+          4
+        ],
+        "outputs": [
+          37
+        ],
+        "output_shapes": [
+          [
+            40
+          ]
+        ]
+      },
+      {
+        "index": 17,
+        "op": "DIV",
+        "inputs": [
+          37,
+          18
+        ],
+        "outputs": [
+          38
+        ],
+        "output_shapes": [
+          [
+            40
+          ]
+        ]
+      },
+      {
+        "index": 18,
+        "op": "ADD",
+        "inputs": [
+          38,
+          16
+        ],
+        "outputs": [
+          39
+        ],
+        "output_shapes": [
+          [
+            40
+          ]
+        ]
+      },
+      {
+        "index": 19,
+        "op": "MINIMUM",
+        "inputs": [
+          39,
+          14
+        ],
+        "outputs": [
+          40
+        ],
+        "output_shapes": [
+          [
+            40
+          ]
+        ]
+      },
+      {
+        "index": 20,
+        "op": "MAXIMUM",
+        "inputs": [
+          40,
+          16
+        ],
+        "outputs": [
+          41
+        ],
+        "output_shapes": [
+          [
+            40
+          ]
+        ]
+      },
+      {
+        "index": 21,
+        "op": "CAST",
+        "inputs": [
+          41
+        ],
+        "outputs": [
+          42
+        ],
+        "output_shapes": [
+          [
+            40
+          ]
+        ]
+      }
+    ],
+    "operator_counts": {
+      "CUSTOM:SignalWindow": 1,
+      "RESHAPE": 1,
+      "CUSTOM:SignalFftAutoScale": 1,
+      "CUSTOM:SignalRfft": 1,
+      "CUSTOM:SignalEnergy": 1,
+      "CAST": 4,
+      "STRIDED_SLICE": 1,
+      "CONCATENATION": 1,
+      "CUSTOM:SignalFilterBank": 1,
+      "CUSTOM:SignalFilterBankSquareRoot": 1,
+      "CUSTOM:SignalFilterBankSpectralSubtraction": 1,
+      "CUSTOM:SignalPCAN": 1,
+      "CUSTOM:SignalFilterBankLog": 1,
+      "MUL": 1,
+      "ADD": 2,
+      "DIV": 1,
+      "MINIMUM": 1,
+      "MAXIMUM": 1
+    }
+  },
+  {
+    "file": "hello_world_int8.tflite",
+    "bytes": 2488,
+    "schema_version": 3,
+    "inputs": [
+      {
+        "index": 0,
+        "name": "serving_default_dense_2_input:0_int8",
+        "shape": [
+          1,
+          1
+        ],
+        "dtype": "INT8",
+        "scale": [
+          0.024573976173996925
+        ],
+        "zero_point": [
+          -128
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "index": 9,
+        "name": "StatefulPartitionedCall:0_int8",
+        "shape": [
+          1,
+          1
+        ],
+        "dtype": "INT8",
+        "scale": [
+          0.008472034707665443
+        ],
+        "zero_point": [
+          4
+        ]
+      }
+    ],
+    "operators": [
+      {
+        "index": 0,
+        "op": "FULLY_CONNECTED",
+        "inputs": [
+          0,
+          4,
+          3
+        ],
+        "outputs": [
+          7
+        ],
+        "output_shapes": [
+          [
+            1,
+            16
+          ]
+        ]
+      },
+      {
+        "index": 1,
+        "op": "FULLY_CONNECTED",
+        "inputs": [
+          7,
+          5,
+          2
+        ],
+        "outputs": [
+          8
+        ],
+        "output_shapes": [
+          [
+            1,
+            16
+          ]
+        ]
+      },
+      {
+        "index": 2,
+        "op": "FULLY_CONNECTED",
+        "inputs": [
+          8,
+          6,
+          1
+        ],
+        "outputs": [
+          9
+        ],
+        "output_shapes": [
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "operator_counts": {
+      "FULLY_CONNECTED": 3
+    }
+  },
+  {
+    "file": "micro_speech_int8.tflite",
+    "bytes": 18800,
+    "schema_version": 3,
+    "inputs": [
+      {
+        "index": 3,
+        "name": "Reshape_1",
+        "shape": [
+          1,
+          1960
+        ],
+        "dtype": "INT8",
+        "scale": [
+          0.10171568393707275
+        ],
+        "zero_point": [
+          -128
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "index": 9,
+        "name": "labels_softmax",
+        "shape": [
+          1,
+          4
+        ],
+        "dtype": "INT8",
+        "scale": [
+          0.00390625
+        ],
+        "zero_point": [
+          -128
+        ]
+      }
+    ],
+    "operators": [
+      {
+        "index": 0,
+        "op": "RESHAPE",
+        "inputs": [
+          3,
+          5
+        ],
+        "outputs": [
+          4
+        ],
+        "output_shapes": [
+          [
+            1,
+            49,
+            40,
+            1
+          ]
+        ]
+      },
+      {
+        "index": 1,
+        "op": "DEPTHWISE_CONV_2D",
+        "inputs": [
+          4,
+          8,
+          0
+        ],
+        "outputs": [
+          2
+        ],
+        "output_shapes": [
+          [
+            1,
+            25,
+            20,
+            8
+          ]
+        ]
+      },
+      {
+        "index": 2,
+        "op": "FULLY_CONNECTED",
+        "inputs": [
+          2,
+          7,
+          1
+        ],
+        "outputs": [
+          6
+        ],
+        "output_shapes": [
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      {
+        "index": 3,
+        "op": "SOFTMAX",
+        "inputs": [
+          6
+        ],
+        "outputs": [
+          9
+        ],
+        "output_shapes": [
+          [
+            1,
+            4
+          ]
+        ]
+      }
+    ],
+    "operator_counts": {
+      "RESHAPE": 1,
+      "DEPTHWISE_CONV_2D": 1,
+      "FULLY_CONNECTED": 1,
+      "SOFTMAX": 1
+    }
+  },
+  {
+    "file": "person_detection_int8.tflite",
+    "bytes": 300568,
+    "schema_version": 3,
+    "inputs": [
+      {
+        "index": 88,
+        "name": "input",
+        "shape": [
+          1,
+          96,
+          96,
+          1
+        ],
+        "dtype": "INT8",
+        "scale": [
+          0.007843137718737125
+        ],
+        "zero_point": [
+          -1
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "index": 87,
+        "name": "MobilenetV1/Predictions/Reshape_1",
+        "shape": [
+          1,
+          2
+        ],
+        "dtype": "INT8",
+        "scale": [
+          0.00390625
+        ],
+        "zero_point": [
+          -128
+        ]
+      }
+    ],
+    "operators": [
+      {
+        "index": 0,
+        "op": "DEPTHWISE_CONV_2D",
+        "inputs": [
+          88,
+          0,
+          33
+        ],
+        "outputs": [
+          34
+        ],
+        "output_shapes": [
+          [
+            1,
+            48,
+            48,
+            8
+          ]
+        ]
+      },
+      {
+        "index": 1,
+        "op": "DEPTHWISE_CONV_2D",
+        "inputs": [
+          34,
+          9,
+          52
+        ],
+        "outputs": [
+          51
+        ],
+        "output_shapes": [
+          [
+            1,
+            48,
+            48,
+            8
+          ]
+        ]
+      },
+      {
+        "index": 2,
+        "op": "CONV_2D",
+        "inputs": [
+          51,
+          10,
+          53
+        ],
+        "outputs": [
+          54
+        ],
+        "output_shapes": [
+          [
+            1,
+            48,
+            48,
+            16
+          ]
+        ]
+      },
+      {
+        "index": 3,
+        "op": "DEPTHWISE_CONV_2D",
+        "inputs": [
+          54,
+          11,
+          56
+        ],
+        "outputs": [
+          55
+        ],
+        "output_shapes": [
+          [
+            1,
+            24,
+            24,
+            16
+          ]
+        ]
+      },
+      {
+        "index": 4,
+        "op": "CONV_2D",
+        "inputs": [
+          55,
+          12,
+          57
+        ],
+        "outputs": [
+          58
+        ],
+        "output_shapes": [
+          [
+            1,
+            24,
+            24,
+            32
+          ]
+        ]
+      },
+      {
+        "index": 5,
+        "op": "DEPTHWISE_CONV_2D",
+        "inputs": [
+          58,
+          13,
+          60
+        ],
+        "outputs": [
+          59
+        ],
+        "output_shapes": [
+          [
+            1,
+            24,
+            24,
+            32
+          ]
+        ]
+      },
+      {
+        "index": 6,
+        "op": "CONV_2D",
+        "inputs": [
+          59,
+          14,
+          61
+        ],
+        "outputs": [
+          62
+        ],
+        "output_shapes": [
+          [
+            1,
+            24,
+            24,
+            32
+          ]
+        ]
+      },
+      {
+        "index": 7,
+        "op": "DEPTHWISE_CONV_2D",
+        "inputs": [
+          62,
+          15,
+          64
+        ],
+        "outputs": [
+          63
+        ],
+        "output_shapes": [
+          [
+            1,
+            12,
+            12,
+            32
+          ]
+        ]
+      },
+      {
+        "index": 8,
+        "op": "CONV_2D",
+        "inputs": [
+          63,
+          16,
+          65
+        ],
+        "outputs": [
+          66
+        ],
+        "output_shapes": [
+          [
+            1,
+            12,
+            12,
+            64
+          ]
+        ]
+      },
+      {
+        "index": 9,
+        "op": "DEPTHWISE_CONV_2D",
+        "inputs": [
+          66,
+          17,
+          68
+        ],
+        "outputs": [
+          67
+        ],
+        "output_shapes": [
+          [
+            1,
+            12,
+            12,
+            64
+          ]
+        ]
+      },
+      {
+        "index": 10,
+        "op": "CONV_2D",
+        "inputs": [
+          67,
+          18,
+          69
+        ],
+        "outputs": [
+          70
+        ],
+        "output_shapes": [
+          [
+            1,
+            12,
+            12,
+            64
+          ]
+        ]
+      },
+      {
+        "index": 11,
+        "op": "DEPTHWISE_CONV_2D",
+        "inputs": [
+          70,
+          19,
+          72
+        ],
+        "outputs": [
+          71
+        ],
+        "output_shapes": [
+          [
+            1,
+            6,
+            6,
+            64
+          ]
+        ]
+      },
+      {
+        "index": 12,
+        "op": "CONV_2D",
+        "inputs": [
+          71,
+          20,
+          73
+        ],
+        "outputs": [
+          74
+        ],
+        "output_shapes": [
+          [
+            1,
+            6,
+            6,
+            128
+          ]
+        ]
+      },
+      {
+        "index": 13,
+        "op": "DEPTHWISE_CONV_2D",
+        "inputs": [
+          74,
+          21,
+          76
+        ],
+        "outputs": [
+          75
+        ],
+        "output_shapes": [
+          [
+            1,
+            6,
+            6,
+            128
+          ]
+        ]
+      },
+      {
+        "index": 14,
+        "op": "CONV_2D",
+        "inputs": [
+          75,
+          22,
+          77
+        ],
+        "outputs": [
+          78
+        ],
+        "output_shapes": [
+          [
+            1,
+            6,
+            6,
+            128
+          ]
+        ]
+      },
+      {
+        "index": 15,
+        "op": "DEPTHWISE_CONV_2D",
+        "inputs": [
+          78,
+          23,
+          80
+        ],
+        "outputs": [
+          79
+        ],
+        "output_shapes": [
+          [
+            1,
+            6,
+            6,
+            128
+          ]
+        ]
+      },
+      {
+        "index": 16,
+        "op": "CONV_2D",
+        "inputs": [
+          79,
+          24,
+          81
+        ],
+        "outputs": [
+          82
+        ],
+        "output_shapes": [
+          [
+            1,
+            6,
+            6,
+            128
+          ]
+        ]
+      },
+      {
+        "index": 17,
+        "op": "DEPTHWISE_CONV_2D",
+        "inputs": [
+          82,
+          25,
+          84
+        ],
+        "outputs": [
+          83
+        ],
+        "output_shapes": [
+          [
+            1,
+            6,
+            6,
+            128
+          ]
+        ]
+      },
+      {
+        "index": 18,
+        "op": "CONV_2D",
+        "inputs": [
+          83,
+          26,
+          85
+        ],
+        "outputs": [
+          86
+        ],
+        "output_shapes": [
+          [
+            1,
+            6,
+            6,
+            128
+          ]
+        ]
+      },
+      {
+        "index": 19,
+        "op": "DEPTHWISE_CONV_2D",
+        "inputs": [
+          86,
+          1,
+          36
+        ],
+        "outputs": [
+          35
+        ],
+        "output_shapes": [
+          [
+            1,
+            6,
+            6,
+            128
+          ]
+        ]
+      },
+      {
+        "index": 20,
+        "op": "CONV_2D",
+        "inputs": [
+          35,
+          2,
+          37
+        ],
+        "outputs": [
+          38
+        ],
+        "output_shapes": [
+          [
+            1,
+            6,
+            6,
+            128
+          ]
+        ]
+      },
+      {
+        "index": 21,
+        "op": "DEPTHWISE_CONV_2D",
+        "inputs": [
+          38,
+          3,
+          40
+        ],
+        "outputs": [
+          39
+        ],
+        "output_shapes": [
+          [
+            1,
+            6,
+            6,
+            128
+          ]
+        ]
+      },
+      {
+        "index": 22,
+        "op": "CONV_2D",
+        "inputs": [
+          39,
+          4,
+          41
+        ],
+        "outputs": [
+          42
+        ],
+        "output_shapes": [
+          [
+            1,
+            6,
+            6,
+            128
+          ]
+        ]
+      },
+      {
+        "index": 23,
+        "op": "DEPTHWISE_CONV_2D",
+        "inputs": [
+          42,
+          5,
+          44
+        ],
+        "outputs": [
+          43
+        ],
+        "output_shapes": [
+          [
+            1,
+            3,
+            3,
+            128
+          ]
+        ]
+      },
+      {
+        "index": 24,
+        "op": "CONV_2D",
+        "inputs": [
+          43,
+          6,
+          45
+        ],
+        "outputs": [
+          46
+        ],
+        "output_shapes": [
+          [
+            1,
+            3,
+            3,
+            256
+          ]
+        ]
+      },
+      {
+        "index": 25,
+        "op": "DEPTHWISE_CONV_2D",
+        "inputs": [
+          46,
+          7,
+          48
+        ],
+        "outputs": [
+          47
+        ],
+        "output_shapes": [
+          [
+            1,
+            3,
+            3,
+            256
+          ]
+        ]
+      },
+      {
+        "index": 26,
+        "op": "CONV_2D",
+        "inputs": [
+          47,
+          8,
+          49
+        ],
+        "outputs": [
+          50
+        ],
+        "output_shapes": [
+          [
+            1,
+            3,
+            3,
+            256
+          ]
+        ]
+      },
+      {
+        "index": 27,
+        "op": "AVERAGE_POOL_2D",
+        "inputs": [
+          50
+        ],
+        "outputs": [
+          27
+        ],
+        "output_shapes": [
+          [
+            1,
+            1,
+            1,
+            256
+          ]
+        ]
+      },
+      {
+        "index": 28,
+        "op": "CONV_2D",
+        "inputs": [
+          27,
+          30,
+          29
+        ],
+        "outputs": [
+          28
+        ],
+        "output_shapes": [
+          [
+            1,
+            1,
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "index": 29,
+        "op": "RESHAPE",
+        "inputs": [
+          28,
+          32
+        ],
+        "outputs": [
+          31
+        ],
+        "output_shapes": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "index": 30,
+        "op": "SOFTMAX",
+        "inputs": [
+          31
+        ],
+        "outputs": [
+          87
+        ],
+        "output_shapes": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ],
+    "operator_counts": {
+      "DEPTHWISE_CONV_2D": 14,
+      "CONV_2D": 14,
+      "AVERAGE_POOL_2D": 1,
+      "RESHAPE": 1,
+      "SOFTMAX": 1
+    }
+  }
+]

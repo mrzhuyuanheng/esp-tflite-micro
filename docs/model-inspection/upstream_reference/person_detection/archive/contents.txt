@@ -1,0 +1,7 @@
+('person_detection_int8/', 0)
+('person_detection_int8/person_detect_model_data.cc', 1897393)
+('person_detection_int8/person_image_data.cc', 59434)
+('person_detection_int8/person_detect_model_data.h', 1329)
+('person_detection_int8/person_image_data.h', 1334)
+('person_detection_int8/no_person_image_data.h', 1360)
+('person_detection_int8/no_person_image_data.cc', 59449)

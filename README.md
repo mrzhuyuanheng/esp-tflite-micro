@@ -57,6 +57,10 @@ Run the following command in your ESP-IDF project to install this component:
 idf.py add-dependency "esp-tflite-micro"
 ```
 
+## Learning guides
+
+See [the learning guides](docs/README.md) for Chinese HTML walkthroughs, extracted deployment models, and upstream training references.
+
 ## Building the example
 
 To get the example, run the following command:

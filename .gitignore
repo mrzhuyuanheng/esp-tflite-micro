@@ -13,3 +13,8 @@ dependencies.lock
 *.lock
 .vscode
 .clangd
+
+# Local downloads and generated working files
+/.component_cache/
+/.tmp/
+/docs/model-inspection/python_deps/

@@ -1,0 +1,86 @@
+[
+  {
+    "path": "hello_world/README.md",
+    "url": "https://raw.githubusercontent.com/tensorflow/tflite-micro/main/tensorflow/lite/micro/examples/hello_world/README.md",
+    "sha256": "3c6235ec51641aed7cfce102cd82906bc5511c59bff43f660906d789d3b932df",
+    "bytes": 3903
+  },
+  {
+    "path": "hello_world/train.py",
+    "url": "https://raw.githubusercontent.com/tensorflow/tflite-micro/main/tensorflow/lite/micro/examples/hello_world/train.py",
+    "sha256": "3d6b3772bd16bd315acffe49cb6b27dfb117fbf3f721e2d0fc18f6d04c4e8535",
+    "bytes": 4902
+  },
+  {
+    "path": "hello_world/quantization/ptq.py",
+    "url": "https://raw.githubusercontent.com/tensorflow/tflite-micro/main/tensorflow/lite/micro/examples/hello_world/quantization/ptq.py",
+    "sha256": "2e6df55691802cb76ba9bb7e582ea72a15375b19858cf1d9cae24463e92474ca",
+    "bytes": 4194
+  },
+  {
+    "path": "hello_world/models/hello_world_int8.tflite",
+    "url": "https://raw.githubusercontent.com/tensorflow/tflite-micro/main/tensorflow/lite/micro/examples/hello_world/models/hello_world_int8.tflite",
+    "sha256": "505ee4fae7fa46ab67bea4c08b4969eb3eb8b9114c50595ec4a29d9a27993202",
+    "bytes": 2704
+  },
+  {
+    "path": "hello_world/models/hello_world_float.tflite",
+    "url": "https://raw.githubusercontent.com/tensorflow/tflite-micro/main/tensorflow/lite/micro/examples/hello_world/models/hello_world_float.tflite",
+    "sha256": "ee939863195ca37ce063b18e14fb82aa0d98db6596ba41095757f6b560da1070",
+    "bytes": 3164
+  },
+  {
+    "path": "micro_speech/README.md",
+    "url": "https://raw.githubusercontent.com/tensorflow/tflite-micro/main/tensorflow/lite/micro/examples/micro_speech/README.md",
+    "sha256": "c9207d511fbec530ef70e1d5249a8ee1704fbb6cebe482c03cd3378fa24d7dc4",
+    "bytes": 13643
+  },
+  {
+    "path": "micro_speech/train/README.md",
+    "url": "https://raw.githubusercontent.com/tensorflow/tflite-micro/main/tensorflow/lite/micro/examples/micro_speech/train/README.md",
+    "sha256": "1c36fd5f51917babaa86be3045c3f6fb8c2c88c854c06222e0c7476cadb5da38",
+    "bytes": 7805
+  },
+  {
+    "path": "micro_speech/train/train_micro_speech_model.ipynb",
+    "url": "https://raw.githubusercontent.com/tensorflow/tflite-micro/main/tensorflow/lite/micro/examples/micro_speech/train/train_micro_speech_model.ipynb",
+    "sha256": "712ef724117ffd0709d08203f1b2e1221bfaa35fd3217c0031fa3281fe85bfdf",
+    "bytes": 22508
+  },
+  {
+    "path": "micro_speech/train_speech_model.ipynb",
+    "url": "https://raw.githubusercontent.com/tensorflow/tflite-micro/main/tensorflow/lite/micro/examples/micro_speech/train_speech_model.ipynb",
+    "sha256": "f4371218614c322682934a89991f1618ce35df197e7129c3dbad7a671a5af4c5",
+    "bytes": 632
+  },
+  {
+    "path": "micro_speech/audio_preprocessor.py",
+    "url": "https://raw.githubusercontent.com/tensorflow/tflite-micro/main/tensorflow/lite/micro/examples/micro_speech/audio_preprocessor.py",
+    "sha256": "496875af9271bbffcf7b9bbeeaabf135938a2069d6771097138dd02df6839938",
+    "bytes": 21432
+  },
+  {
+    "path": "micro_speech/models/micro_speech_quantized.tflite",
+    "url": "https://raw.githubusercontent.com/tensorflow/tflite-micro/main/tensorflow/lite/micro/examples/micro_speech/models/micro_speech_quantized.tflite",
+    "sha256": "09e5e2a9dfb2d8ed78802bf18ce297bff54281a66ca18e0c23d69ca14f822a83",
+    "bytes": 18800
+  },
+  {
+    "path": "micro_speech/models/audio_preprocessor_int8.tflite",
+    "url": "https://raw.githubusercontent.com/tensorflow/tflite-micro/main/tensorflow/lite/micro/examples/micro_speech/models/audio_preprocessor_int8.tflite",
+    "sha256": "278949d197166fb8b580c0bdc94e902fb709fec0569dcf5766816b28285440e5",
+    "bytes": 8772
+  },
+  {
+    "path": "person_detection/README.md",
+    "url": "https://raw.githubusercontent.com/tensorflow/tflite-micro/main/tensorflow/lite/micro/examples/person_detection/README.md",
+    "sha256": "6ad0da3212d129c2ddfc3b337f26c5f602781757649c569ce5576ed07c4d22a3",
+    "bytes": 1680
+  },
+  {
+    "path": "person_detection/training_a_model.md",
+    "url": "https://raw.githubusercontent.com/tensorflow/tflite-micro/main/tensorflow/lite/micro/examples/person_detection/training_a_model.md",
+    "sha256": "06791e361070d31642e8b2fe07244289f59c7affa5119add1bffe8009adba408",
+    "bytes": 19215
+  }
+]
