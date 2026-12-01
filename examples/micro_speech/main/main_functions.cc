@@ -166,10 +166,9 @@ void loop() {
       max_idx = i; // update category
     }
   }
-  if (max_result > 0.8f) {
-    MicroPrintf("Detected %7s, score: %.2f", kCategoryLabels[max_idx],
-        static_cast<double>(max_result));
-  }
+  // Print every prediction while testing the embedded WAV samples.
+  MicroPrintf("Detected %7s, score: %.2f", kCategoryLabels[max_idx],
+      static_cast<double>(max_result));
 #else
   // Determine whether a command was recognized based on the output of inference
   const char* found_command = nullptr;

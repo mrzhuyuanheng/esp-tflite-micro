@@ -72,7 +72,7 @@ TfLiteStatus FeatureProvider::PopulateFeatureData(
     is_first_run_ = false;
     slices_needed = kFeatureCount;
   }
-#if 1
+#if 0  // Enable this branch for live microphone input instead of embedded WAVs.
   if (slices_needed > kFeatureCount) {
     slices_needed = kFeatureCount;
   }
@@ -165,7 +165,8 @@ TfLiteStatus FeatureProvider::PopulateFeatureData(
     }
     audio_samples_size = 16000;
 
-    GetAudioSamples1(&audio_samples_size, &audio_samples);
+    // Keep the embedded WAV samples selected above; do not start microphone capture.
+    // GetAudioSamples1(&audio_samples_size, &audio_samples);
 
     TfLiteStatus generate_status = GenerateFeatures(
           audio_samples, audio_samples_size, &g_features);
